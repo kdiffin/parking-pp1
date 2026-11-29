@@ -15,6 +15,8 @@ typedef enum {
   RAFT,
   PAXOS,
   BACKPROP,
+  TYPESCRIPT,
+  C,
   OSTEP,
   APOSD,
   CODEBERG
@@ -22,8 +24,9 @@ typedef enum {
 
 // every vehicle needs an engine right
 typedef enum {
-  COMPILER,
-  INTERPRETER,
+  GCC,
+  GC,
+  V8,
 } Engine;
 
 typedef struct {
@@ -43,25 +46,26 @@ typedef struct {
   unsigned short numeric;
 } License;
 
+typedef enum { RED, GREEN, BLUE } Color;
 typedef struct {
   License license_plate;
   Brand brand;
   Engine engine;
   Driver driver;
-  union {
-
-  } as;
+  Color color;
+  int parking_space; // how many units it takes in the parking lot
+  int wheel_amount;  // different for different cars
 } Vehicle;
 
 typedef struct {
   int id;
-  Vehicle currentVehicle;
+  Vehicle current_vehicle;
 } ParkingSpot;
 
 typedef struct {
   // initial intuition: unix time like go?
   // intuition was correct! nanosecond time/unix epochs are awesome.
-  time_t startTime;
-  time_t endTime;
+  time_t start_time;
+  time_t end_time;
   int id;
 } Ticket;
