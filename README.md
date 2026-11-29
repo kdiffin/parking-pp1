@@ -11,6 +11,10 @@ architecture (proposed for now)
 
 ## devlog
 
+`2026-11-29 17:30`
+
+starting to write some code 
+
 ## pre-dev
 
 ### requirements
